@@ -1,12 +1,17 @@
-[gd_scene load_steps=8 format=3 uid="uid://b2742uailbjp2"]
+[gd_scene load_steps=10 format=3 uid="uid://b2742uailbjp2"]
 
 [ext_resource type="Script" uid="uid://bqt6i15ejl4av" path="res://MainMenu/main_menu.gd" id="1_nhkf3"]
 [ext_resource type="Script" uid="uid://dqng4eurfnwof" path="res://MainMenu/mission_select.gd" id="2_3w4mj"]
+[ext_resource type="FontFile" uid="uid://dfsiqbh8q1dgk" path="res://TestAssets/Pixeled.ttf" id="2_r0x8f"]
 [ext_resource type="Script" uid="uid://bm33t3331you4" path="res://Data/DataModels/mission_meta.gd" id="3_5de1l"]
 [ext_resource type="PackedScene" uid="uid://d3ltgufi2j1kj" path="res://MainMenu/MissionSelect/Widgets/mission_select_button.tscn" id="3_jdgnk"]
 [ext_resource type="Resource" uid="uid://du5oegmsdlhco" path="res://Data/Resources/Missions/mission_1.tres" id="4_kbpwf"]
 [ext_resource type="Resource" uid="uid://df28y22b5o6mt" path="res://Data/Resources/Missions/mission_2.tres" id="5_jdgnk"]
 [ext_resource type="Resource" uid="uid://db3eww2datil8" path="res://Data/Resources/Missions/mission_3.tres" id="6_r0x8f"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jdgnk"]
+font = ExtResource("2_r0x8f")
+font_size = 40
 
 [node name="MainMenu" type="CanvasLayer"]
 script = ExtResource("1_nhkf3")
@@ -23,7 +28,8 @@ grow_vertical = 2
 [node name="Title" type="Label" parent="VBox"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
-text = "Pixel Squadron"
+text = "SKY AND STEEL"
+label_settings = SubResource("LabelSettings_jdgnk")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -55,6 +61,19 @@ script = ExtResource("2_3w4mj")
 MISSION_BUTTON = ExtResource("3_jdgnk")
 mission_metas = Array[ExtResource("3_5de1l")]([ExtResource("4_kbpwf"), ExtResource("5_jdgnk"), ExtResource("6_r0x8f")])
 
+[node name="Background" type="ColorRect" parent="VBox/HBox/Content/MissionSelect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3019608, 0.39607844, 0.7058824, 1)
+
 [node name="Options" type="Control" parent="VBox/HBox/Content"]
 visible = false
 layout_mode = 1
@@ -73,19 +92,28 @@ size_flags_vertical = 4
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_font_sizes/font_size = 28
 text = "Play"
 
 [node name="Options" type="Button" parent="VBox/HBox/Buttons"]
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_vertical = 3
-disabled = true
+theme_override_font_sizes/font_size = 28
 text = "Options"
+
+[node name="Button" type="Button" parent="VBox/HBox/Buttons"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 28
+text = "Button"
 
 [node name="Exit" type="Button" parent="VBox/HBox/Buttons"]
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_font_sizes/font_size = 28
 text = "Exit to Desktop"
 
 [connection signal="mission_selected" from="VBox/HBox/Content/MissionSelect" to="." method="_on_mission_select_mission_selected"]
