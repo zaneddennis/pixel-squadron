@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://25xl5uy2i02"]
+
+[ext_resource type="PackedScene" uid="uid://db4fb8gqc3hje" path="res://Mission/Units/unit.tscn" id="1_goq48"]
+[ext_resource type="Texture2D" uid="uid://dwm0wl3rh40bs" path="res://TestAssets/test_destroyer_0.png" id="2_2t0oo"]
+
+[node name="Boat" instance=ExtResource("1_goq48")]
+max_hp = 30
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_2t0oo")
+
+[node name="CollisionPolygon2D" parent="." index="1"]
+polygon = PackedVector2Array(-56, -13, 41, -13, 64, -3, 64, 3, 41, 13, -56, 13, -64, 6, -64, -7)

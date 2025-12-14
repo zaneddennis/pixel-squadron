@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://ct6wfkm6xt7bv"]
+
+[ext_resource type="PackedScene" uid="uid://db4fb8gqc3hje" path="res://Mission/Units/unit.tscn" id="1_0y1vh"]
+[ext_resource type="Script" uid="uid://duxi1oworf2ky" path="res://Mission/Units/Airplanes/airplane.gd" id="2_0p10c"]
+[ext_resource type="Texture2D" uid="uid://b6h06chxaitks" path="res://TestAssets/test_plane_1.png" id="2_u853w"]
+[ext_resource type="AudioStream" uid="uid://cu5mmoreo6ps4" path="res://TestAssets/prop-plane-14513.mp3" id="4_s5i3f"]
+
+[node name="Airplane" node_paths=PackedStringArray("guns") instance=ExtResource("1_0y1vh")]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("2_0p10c")
+guns = []
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_u853w")
+
+[node name="PropellerSFX" type="AudioStreamPlayer2D" parent="." index="3"]
+stream = ExtResource("4_s5i3f")
+volume_db = -10.0
+bus = &"SFX"

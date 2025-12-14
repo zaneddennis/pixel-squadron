@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://cnqs0qqk7b003"]
+
+[ext_resource type="PackedScene" uid="uid://t7bl5lglpfpy" path="res://Mission/Units/Airplanes/Pilots/pilot.tscn" id="1_08qcn"]
+[ext_resource type="Script" uid="uid://bbt8gbgkb6661" path="res://Mission/Units/Airplanes/Pilots/player_pilot.gd" id="2_s6u04"]
+
+[node name="PlayerPilot" instance=ExtResource("1_08qcn")]
+script = ExtResource("2_s6u04")

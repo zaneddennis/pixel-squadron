@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3 uid="uid://dpfjgykxwvmds"]
+
+[ext_resource type="Script" uid="uid://c38j6w0u785ww" path="res://scene_manager.gd" id="1_jo5df"]
+[ext_resource type="PackedScene" uid="uid://b2742uailbjp2" path="res://MainMenu/main_menu.tscn" id="2_a4gjy"]
+
+[node name="SceneManager" type="Node"]
+script = ExtResource("1_jo5df")
+MAIN_MENU = ExtResource("2_a4gjy")

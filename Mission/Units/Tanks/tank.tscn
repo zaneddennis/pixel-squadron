@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://cy502g3o6xe0y"]
+
+[ext_resource type="PackedScene" uid="uid://db4fb8gqc3hje" path="res://Mission/Units/unit.tscn" id="1_ve327"]
+[ext_resource type="Texture2D" uid="uid://ba57s6v10ydtl" path="res://TestAssets/test_tank_0.png" id="2_mhsnv"]
+
+[node name="Tank" instance=ExtResource("1_ve327")]
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_mhsnv")
+
+[node name="CollisionPolygon2D" parent="." index="1"]
+polygon = PackedVector2Array(-6, -9, 6, -9, 6, -12, 10, -12, 10, 16, 6, 16, 6, 14, -6, 14, -6, 16, -10, 16, -10, -12, -6, -12)

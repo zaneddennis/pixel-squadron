@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://t7bl5lglpfpy"]
+
+[ext_resource type="Script" uid="uid://t8kuuov7c86c" path="res://Mission/Units/Airplanes/Pilots/pilot.gd" id="1_eukix"]
+
+[node name="Pilot" type="Node"]
+script = ExtResource("1_eukix")

@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://bcf6xkmq8i4uh"]
+
+[ext_resource type="PackedScene" uid="uid://c2xubh2hisvmb" path="res://Mission/Units/Weapons/forward_gun.tscn" id="1_0ft3r"]
+[ext_resource type="PackedScene" uid="uid://cijmjs0h381wq" path="res://Mission/Units/Weapons/Projectiles/projectile.tscn" id="2_3vk2h"]
+
+[node name="TestGun" instance=ExtResource("1_0ft3r")]
+display_name = "Test Machine Gun"
+fire_rate = 6.0
+projectile_speed = 1024.0
+max_range = 1024.0
+PROJECTILE = ExtResource("2_3vk2h")

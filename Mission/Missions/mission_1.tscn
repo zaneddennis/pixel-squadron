@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://0lubdc633c2g"]
+
+[ext_resource type="PackedScene" uid="uid://dwd015k25efry" path="res://Mission/mission.tscn" id="1_mdcnd"]
+
+[node name="Mission" instance=ExtResource("1_mdcnd")]

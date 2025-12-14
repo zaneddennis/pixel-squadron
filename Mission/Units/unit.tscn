@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://db4fb8gqc3hje"]
+
+[ext_resource type="Script" uid="uid://oguncot48jad" path="res://Mission/Units/unit.gd" id="1_f7gfi"]
+[ext_resource type="AudioStream" uid="uid://cpbbwvbyycriy" path="res://TestAssets/metal-hit-95-200424.mp3" id="2_authe"]
+
+[node name="Unit" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_f7gfi")
+max_hp = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0)
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+custom_minimum_size = Vector2(32, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -16.0
+offset_top = 32.0
+offset_right = 16.0
+offset_bottom = 36.0
+grow_horizontal = 2
+max_value = 10.0
+step = 1.0
+value = 5.0
+rounded = true
+show_percentage = false
+
+[node name="HitSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_authe")

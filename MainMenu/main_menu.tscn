@@ -1,0 +1,93 @@
+[gd_scene load_steps=8 format=3 uid="uid://b2742uailbjp2"]
+
+[ext_resource type="Script" uid="uid://bqt6i15ejl4av" path="res://MainMenu/main_menu.gd" id="1_nhkf3"]
+[ext_resource type="Script" uid="uid://dqng4eurfnwof" path="res://MainMenu/mission_select.gd" id="2_3w4mj"]
+[ext_resource type="Script" uid="uid://bm33t3331you4" path="res://Data/DataModels/mission_meta.gd" id="3_5de1l"]
+[ext_resource type="PackedScene" uid="uid://d3ltgufi2j1kj" path="res://MainMenu/MissionSelect/Widgets/mission_select_button.tscn" id="3_jdgnk"]
+[ext_resource type="Resource" uid="uid://du5oegmsdlhco" path="res://Data/Resources/Missions/mission_1.tres" id="4_kbpwf"]
+[ext_resource type="Resource" uid="uid://df28y22b5o6mt" path="res://Data/Resources/Missions/mission_2.tres" id="5_jdgnk"]
+[ext_resource type="Resource" uid="uid://db3eww2datil8" path="res://Data/Resources/Missions/mission_3.tres" id="6_r0x8f"]
+
+[node name="MainMenu" type="CanvasLayer"]
+script = ExtResource("1_nhkf3")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_right = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="VBox"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "Pixel Squadron"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBox" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="Content" type="Control" parent="VBox/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MissionSelect" type="Panel" parent="VBox/HBox/Content"]
+visible = false
+custom_minimum_size = Vector2(1024, 512)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -512.0
+offset_top = -256.0
+offset_right = 512.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_3w4mj")
+MISSION_BUTTON = ExtResource("3_jdgnk")
+mission_metas = Array[ExtResource("3_5de1l")]([ExtResource("4_kbpwf"), ExtResource("5_jdgnk"), ExtResource("6_r0x8f")])
+
+[node name="Options" type="Control" parent="VBox/HBox/Content"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="VBoxContainer" parent="VBox/HBox"]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Play" type="Button" parent="VBox/HBox/Buttons"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Play"
+
+[node name="Options" type="Button" parent="VBox/HBox/Buttons"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_vertical = 3
+disabled = true
+text = "Options"
+
+[node name="Exit" type="Button" parent="VBox/HBox/Buttons"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Exit to Desktop"
+
+[connection signal="mission_selected" from="VBox/HBox/Content/MissionSelect" to="." method="_on_mission_select_mission_selected"]
+[connection signal="pressed" from="VBox/HBox/Buttons/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBox/HBox/Buttons/Exit" to="." method="_on_exit_pressed"]

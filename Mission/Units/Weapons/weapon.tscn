@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://bw2qq1ekoh2wt"]
+
+[ext_resource type="Script" uid="uid://dt5jftwdrasrq" path="res://Mission/Units/Weapons/weapon.gd" id="1_k83ss"]
+[ext_resource type="AudioStream" uid="uid://cm7stnqk4j12w" path="res://TestAssets/clean-machine-gun-burst-98224.mp3" id="2_gicl0"]
+
+[node name="Weapon" type="Node2D"]
+script = ExtResource("1_k83ss")
+
+[node name="Cooldown" type="Timer" parent="."]
+
+[node name="Muzzle" type="Marker2D" parent="."]
+
+[node name="GunSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_gicl0")
+max_polyphony = 4
+bus = &"SFX"
+
+[connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]

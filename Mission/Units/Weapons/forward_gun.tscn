@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://c2xubh2hisvmb"]
+
+[ext_resource type="PackedScene" uid="uid://bw2qq1ekoh2wt" path="res://Mission/Units/Weapons/weapon.tscn" id="1_0wr5l"]
+[ext_resource type="Script" uid="uid://dkq7n2rrxdd3p" path="res://Mission/Units/Weapons/forward_gun.gd" id="2_p6mtn"]
+
+[node name="ForwardGun" instance=ExtResource("1_0wr5l")]
+script = ExtResource("2_p6mtn")

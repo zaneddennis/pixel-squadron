@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://bcu7vw0lkstuf"]
+
+[ext_resource type="PackedScene" uid="uid://ct6wfkm6xt7bv" path="res://Mission/Units/Airplanes/airplane.tscn" id="1_spqkl"]
+[ext_resource type="PackedScene" uid="uid://bcf6xkmq8i4uh" path="res://Mission/Units/Weapons/test_gun.tscn" id="2_8qv7e"]
+[ext_resource type="PackedScene" uid="uid://cnqs0qqk7b003" path="res://Mission/Units/Airplanes/Pilots/player_pilot.tscn" id="3_qfx2b"]
+[ext_resource type="Texture2D" uid="uid://dxwmhpt7t8kre" path="res://TestAssets/test_crosshair_0.png" id="4_1t4qj"]
+[ext_resource type="Texture2D" uid="uid://cvhtdoxtog3vu" path="res://TestAssets/test_crosshair_1.png" id="5_alqvk"]
+
+[node name="Player" node_paths=PackedStringArray("pilot", "guns") instance=ExtResource("1_spqkl")]
+pilot = NodePath("PlayerPilot")
+guns = [NodePath("TestGunL"), NodePath("TestGunR")]
+max_hp = 0
+
+[node name="CollisionPolygon2D" parent="." index="1"]
+polygon = PackedVector2Array(-1, -16, 1, -16, 2, -15, 3, -13, 3, -8, 5, -8, 5, -7, 15, -7, 16, -6, 16, -2, 11, -2, 11, -1, 7, -1, 7, 0, 3, 0, 3, 5, 2, 5, 2, 10, 3, 10, 3, 11, 5, 11, 6, 12, 6, 14, 5, 15, 2, 15, 2, 16, -2, 16, -2, 15, -5, 15, -6, 14, -6, 12, -5, 11, -3, 11, -3, 10, -2, 10, -2, 5, -3, 5, -3, 0, -7, 0, -7, -1, -11, -1, -11, -2, -16, -2, -16, -6, -15, -7, -5, -7, -5, -8, -3, -8, -3, -13, -2, -15)
+
+[node name="TestGunL" parent="." index="2" instance=ExtResource("2_8qv7e")]
+
+[node name="Muzzle" parent="TestGunL" index="1"]
+position = Vector2(-8, -14)
+
+[node name="TestGunR" parent="." index="3" instance=ExtResource("2_8qv7e")]
+
+[node name="Muzzle" parent="TestGunR" index="1"]
+position = Vector2(8, -14)
+
+[node name="PlayerPilot" parent="." index="4" instance=ExtResource("3_qfx2b")]
+
+[node name="Camera2D" type="Camera2D" parent="." index="5"]
+position = Vector2(0, -64)
+zoom = Vector2(2, 2)
+limit_enabled = false
+
+[node name="CrosshairAir" type="Sprite2D" parent="." index="6"]
+position = Vector2(0, -256)
+texture = ExtResource("4_1t4qj")
+
+[node name="CrosshairStrafe" type="Sprite2D" parent="." index="7"]
+visible = false
+position = Vector2(0, -128)
+texture = ExtResource("5_alqvk")
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." index="10"]
+current = true
+
+[editable path="TestGunL"]
+[editable path="TestGunR"]
