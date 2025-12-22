@@ -5,11 +5,16 @@ class_name Mission
 signal mission_complete
 
 
+@export var objectives: Array[Objective]
+
+
 var player_outside_boundary: bool = false
 
 
 func _ready() -> void:
 	$Units/Air/Player.get_node("PlayerPilot").pause.connect(_on_pause)
+	
+	$UI/Objectives.Activate(objectives)
 
 
 func _on_boundaries_body_exited(body: Node2D) -> void:

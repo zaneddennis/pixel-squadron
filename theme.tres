@@ -27,4 +27,5 @@ border_color = Color(0.21568628, 0.30588236, 0.2901961, 1)
 [resource]
 Button/styles/focus = SubResource("StyleBoxFlat_e1x85")
 Button/styles/normal = SubResource("StyleBoxFlat_wvktn")
+Label/font_sizes/font_size = 20
 Panel/styles/panel = SubResource("StyleBoxFlat_cjfk0")

@@ -16,7 +16,7 @@ func _ready() -> void:
 	var i = 1
 	for mm: MissionMeta in mission_metas:
 		var b: Button = MISSION_BUTTON.instantiate()
-		add_child(b)
+		$Background.add_child(b)
 		b.text = str(i)
 		b.position = mm.map_pos
 		
@@ -29,7 +29,7 @@ func _ready() -> void:
 #	visible = !visible
 func Activate():
 	show()
-	get_child(0).grab_focus()
+	$Background.get_child(0).grab_focus()
 
 
 func _on_mission_button_pressed(i: int):

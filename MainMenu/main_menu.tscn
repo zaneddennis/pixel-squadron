@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bqt6i15ejl4av" path="res://MainMenu/main_menu.gd" id="1_nhkf3"]
 [ext_resource type="Script" uid="uid://dqng4eurfnwof" path="res://MainMenu/mission_select.gd" id="2_3w4mj"]
 [ext_resource type="FontFile" uid="uid://dfsiqbh8q1dgk" path="res://TestAssets/Pixeled.ttf" id="2_r0x8f"]
-[ext_resource type="Script" uid="uid://bm33t3331you4" path="res://Data/DataModels/mission_meta.gd" id="3_5de1l"]
+[ext_resource type="Script" uid="uid://bm33t3331you4" path="res://Data/DataModels/Missions/mission_meta.gd" id="3_5de1l"]
 [ext_resource type="PackedScene" uid="uid://d3ltgufi2j1kj" path="res://MainMenu/MissionSelect/Widgets/mission_select_button.tscn" id="3_jdgnk"]
 [ext_resource type="Resource" uid="uid://du5oegmsdlhco" path="res://Data/Resources/Missions/mission_1.tres" id="4_kbpwf"]
 [ext_resource type="Resource" uid="uid://df28y22b5o6mt" path="res://Data/Resources/Missions/mission_2.tres" id="5_jdgnk"]

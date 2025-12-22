@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="MissionMeta" load_steps=2 format=3 uid="uid://db3eww2datil8"]
 
-[ext_resource type="Script" uid="uid://bm33t3331you4" path="res://Data/DataModels/mission_meta.gd" id="1_41fjj"]
+[ext_resource type="Script" uid="uid://bm33t3331you4" path="res://Data/DataModels/Missions/mission_meta.gd" id="1_41fjj"]
 
 [resource]
 script = ExtResource("1_41fjj")

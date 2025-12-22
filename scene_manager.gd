@@ -6,7 +6,6 @@ class_name SceneManager
 
 
 func _ready() -> void:
-	#OpenScene(MAIN_MENU)
 	OpenMainMenu()
 
 
